@@ -160,7 +160,7 @@ fn main() {
 In addition to the benefits that functional programming languages provide, the
 languages themselves generally have very expressive algebraic data types that let
 programmers represent complex data in cleanly structured types, often making invalid
-state unrepresentative.
+state unrepresentable.
 
 Finally, notice any types in any of the code aside from C? Functional
 programming compilers are *really* good at infering types from how the functions
