@@ -13,22 +13,22 @@ function Project({
 }: ProjectProps) {
   return (
     <a class="project-card group" target="_blank" href={link}>
-        {image && (
-          <div class="project-image">
-            <img
-              src={image}
-              height="300"
-              alt="A Project"
-              class="h-full w-full rounded-lg object-contain"
-              loading="lazy"
-            />
-          </div>
-        )}
-
-        <div class="flex flex-1 flex-col gap-2 p-6">
-          <h3 class="text-lg font-semibold tracking-tight group-hover:underline underline-offset-4">{name}</h3>
-          <p class="text-sm leading-6 text-muted">{description}</p>
+      {image && (
+        <div class="project-image">
+          <img
+            src={image}
+            height="300"
+            alt="A Project"
+            class="h-full w-full rounded-lg object-contain"
+            loading="lazy"
+          />
         </div>
+      )}
+
+      <div class="flex flex-1 flex-col gap-2 p-6">
+        <h3 class="text-lg font-semibold tracking-tight group-hover:underline underline-offset-4">{name}</h3>
+        <p class="text-sm leading-6 text-muted">{description}</p>
+      </div>
     </a>
   )
 }
@@ -76,6 +76,12 @@ export default function Portfolio() {
               image="/projects/mbrot.jpg"
               description="Simple to use CLI mandelbrot fractal generator."
               link="https://github.com/Logan-010/mbrot"
+            />
+            <Project
+              name="fishsticks"
+              image="/projects/fishsticks.jpg"
+              description="A speedy research agent"
+              link="https://github.com/Logan-010/fishsticks"
             />
             <Project
               name="thetachat"
