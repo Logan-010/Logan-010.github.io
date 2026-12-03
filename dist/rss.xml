@@ -7,6 +7,134 @@
     <language>en-us</language>
     <atom:link href="https://logan-010.github.io/rss.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>Kinda Parallelism</title>
+      <link>https://logan-010.github.io/blog/4/</link>
+      <guid isPermaLink="true">https://logan-010.github.io/blog/4/</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Explaining the theory behind how computers multitask</description>
+      <content:encoded>&lt;p&gt;First off, I&amp;#39;m going to start bold. You&amp;#39;ve been lied to! Computers don&amp;#39;t execute
+instructions at the exact same time! Well, now you&amp;#39;ve been lied to twice because
+they kind of do. Kind of.&lt;/p&gt;
+&lt;p&gt;Every single app, operating system, game, browser, etc. Everything that runs on
+your computer feeds instructions to the CPU to tell the computer what to
+actually execute.&lt;/p&gt;
+&lt;p&gt;CPUs can only execute one actual instruction at a time. Therefore-there is no
+true parallelism! If this were the &amp;#39;80s. Modern CPUs have multiple cores. Each
+core can execute instructions actually parallel, however, each core can only
+execute one instruction at a time. So for a CPU with 4 cores, only 4
+instructions can actually execute in true parallel.&lt;/p&gt;
+&lt;p&gt;Well, I have more than 4 tabs in by browser open, three for my email, twenty YouTube
+tabs, and this blog open! So you&amp;#39;re wrong! My CPU is special!&lt;/p&gt;
+&lt;img loading=&quot;lazy&quot; src=&quot;https://logan-010.github.io/blog/kinda-parallelism/tabs.jpg&quot; alt=&quot;Browser tabs&quot; /&gt;&lt;p&gt;&lt;sub&gt;My personal mess of browser tabs&lt;/sub&gt;&lt;/p&gt;
+&lt;p&gt;Here in lies another concept: task switching. While CPUs can execute only one
+instruction at a time, they&amp;#39;re absurdly fast at doing so. However, despite being
+so fast, sometimes you want multiple things going at once, for instance, your
+monstrosity of opened browser tabs we all seem to have. Because of this, instead
+of just doing one thing start to finish extremely fast before moving on to the
+next, every operating system (OS) has a concept called task switching. Each OS
+handles this differently, yet they all fall into the same concept. There are
+many processes, each held by a process that wants to perform different
+instructions than the others. The CPU executes instructions from one thread,
+then pauses and executes from the next. This process is so fast that we humans
+cannot even recognize it, therefore we see it as &amp;quot;running at the same time&amp;quot; even
+though it really isn&amp;#39;t.&lt;/p&gt;
+&lt;p&gt;This concept is how computers can support thousands of processes running &amp;quot;at the
+same time&amp;quot; even though the CPU itself can only execute one instruction at a
+time!&lt;/p&gt;
+&lt;img loading=&quot;lazy&quot; src=&quot;https://logan-010.github.io/blog/kinda-parallelism/btop.jpg&quot; alt=&quot;Btop output&quot; /&gt;&lt;p&gt;&lt;sub&gt;Roughly 397 processes running on my computer&lt;/sub&gt;&lt;/p&gt;
+&lt;p&gt;Task switching is whats known as a &amp;quot;Concurrency pattern&amp;quot;. Concurrency is the
+pattern of which computers make progress on various tasks on overlapping periods
+of time, and this pattern, in combination with task switching is how computers
+run their thousands of processes at a time.&lt;/p&gt;
+&lt;p&gt;Now, here&amp;#39;s another concept: threads.&lt;/p&gt;
+&lt;p&gt;How do apps run stuff at the same time? Now, I&amp;#39;ve been beating the dead horse of
+many browser tabs for how can computers run many processes at a time, but this
+actually isn&amp;#39;t a good example. A better one would be having a game open in one
+window and some sort of streaming program in another. What this is a good
+example of is threads. See, the browser (well, the process in general, not just
+limited to browsers) has its own set process that can execute instructions one
+at a time. But programs like web browsers can have multiple tabs open at the
+same time, how does this happen?&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&quot;hljs&quot;&gt;&lt;span class=&quot;hljs-title&quot;&gt;task&lt;/span&gt; n = forkOS $ putStr $ &lt;span class=&quot;hljs-string&quot;&gt;&amp;quot;Hello from thread #&amp;quot;&lt;/span&gt; ++ show n ++ &lt;span class=&quot;hljs-string&quot;&gt;&amp;quot;!&amp;quot;&lt;/span&gt;
+
+&lt;span class=&quot;hljs-title&quot;&gt;main&lt;/span&gt; = &lt;span class=&quot;hljs-keyword&quot;&gt;do&lt;/span&gt;
+  _task1 &amp;lt;- task &lt;span class=&quot;hljs-number&quot;&gt;1&lt;/span&gt;
+  _task2 &amp;lt;- task &lt;span class=&quot;hljs-number&quot;&gt;2&lt;/span&gt;
+  _task3 &amp;lt;- task &lt;span class=&quot;hljs-number&quot;&gt;3&lt;/span&gt;
+
+  putStr &lt;span class=&quot;hljs-string&quot;&gt;&amp;quot;Hello from the main thread!&amp;quot;&lt;/span&gt;
+
+  &lt;span class=&quot;hljs-comment&quot;&gt;-- Sleep 1,000,000 microseconds/1 second&lt;/span&gt;
+  threadDelay &lt;span class=&quot;hljs-number&quot;&gt;1000000&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;&lt;sub&gt;And yes, I chose Haskell because I love it. Read my previous blog on &lt;a href=&quot;https://logan-010.github.io/blog/3&quot; target=&quot;_blank&quot;&gt;functional programming&lt;/a&gt;.&lt;/sub&gt;&lt;/p&gt;
+&lt;p&gt;This little program is simple, spawn 3 OS threads and have them print a number
+along with greeting. Despite the main function being sequential, there is no
+actual guarantee that the tasks will print their number and greeting in order.
+It can be different each time simply due to the way the OS handles threads.
+They&amp;#39;re not deterministic (random!).&lt;/p&gt;
+&lt;p&gt;A program can talk to the OS and request a thread, which is like another process
+handled by the OS itself, except it&amp;#39;s not another whole process, just another
+unit of execution the OS handles by its task switching. However, here in lies
+another issue. A program cannot have infinite threads.&lt;/p&gt;
+&lt;p&gt;Now, not only OS&amp;#39;s have the concept of task switching, but the processes
+themselves too. Depending on how the program is written, it&amp;#39;ll look a little
+different, but some sort of runtime written into the process running itself will
+manage how what&amp;#39;s commonly called green threads (or coroutines) are spread out
+across OS threads. This internal task scheduling process is structurally similar
+to how the OS spreads processes out over CPU cores, or switches between
+processes on a single core.&lt;/p&gt;
+&lt;p&gt;For example, the last example in Haskell can be rewritten using &lt;code&gt;forkIO&lt;/code&gt; instead
+of &lt;code&gt;forkOS&lt;/code&gt;. This makes Haskell use its own task scheduling runtime included
+with the language to run the task on a green thread rather than a full OS
+thread.&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&quot;hljs&quot;&gt;&lt;span class=&quot;hljs-title&quot;&gt;task&lt;/span&gt; n = forkIO $ putStr $ &lt;span class=&quot;hljs-string&quot;&gt;&amp;quot;Hello from green thread #&amp;quot;&lt;/span&gt; ++ show n ++ &lt;span class=&quot;hljs-string&quot;&gt;&amp;quot;!&amp;quot;&lt;/span&gt;
+
+&lt;span class=&quot;hljs-title&quot;&gt;main&lt;/span&gt; = &lt;span class=&quot;hljs-keyword&quot;&gt;do&lt;/span&gt;
+  _task1 &amp;lt;- task &lt;span class=&quot;hljs-number&quot;&gt;1&lt;/span&gt;
+  _task2 &amp;lt;- task &lt;span class=&quot;hljs-number&quot;&gt;2&lt;/span&gt;
+  _task3 &amp;lt;- task &lt;span class=&quot;hljs-number&quot;&gt;3&lt;/span&gt;
+
+  putStr &lt;span class=&quot;hljs-string&quot;&gt;&amp;quot;Hello from the main thread!&amp;quot;&lt;/span&gt;
+
+  &lt;span class=&quot;hljs-comment&quot;&gt;-- Sleep 1,000,000 microseconds/1 second&lt;/span&gt;
+  threadDelay &lt;span class=&quot;hljs-number&quot;&gt;1000000&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Another example, in Rust, using the Tokio runtime, you can spawn a green thread
+(called a task in Tokio&amp;#39;s language) and use it almost like a traditional OS
+thread.&lt;/p&gt;
+&lt;p&gt;Worth noting, is that depending on the language used, there may or may not be a
+simple way to spawn green threads. Rust does not have its own bundled runtime,
+so to use green threads, you&amp;#39;ve got to pull in Tokio (a concurrent async
+runtime) as a dependency.&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&quot;hljs&quot;&gt;&lt;span class=&quot;hljs-keyword&quot;&gt;async&lt;/span&gt; &lt;span class=&quot;hljs-title function_ invoke__&quot;&gt;task&lt;/span&gt;(n: &lt;span class=&quot;hljs-type&quot;&gt;u32&lt;/span&gt;) {
+  &lt;span class=&quot;hljs-built_in&quot;&gt;println!&lt;/span&gt;(&lt;span class=&quot;hljs-string&quot;&gt;&amp;quot;Hello from green thread #{}!&amp;quot;&lt;/span&gt;, n);
+}
+
+&lt;span class=&quot;hljs-meta&quot;&gt;#[tokio::main]&lt;/span&gt;
+&lt;span class=&quot;hljs-keyword&quot;&gt;async&lt;/span&gt; &lt;span class=&quot;hljs-keyword&quot;&gt;fn&lt;/span&gt; &lt;span class=&quot;hljs-title function_&quot;&gt;main&lt;/span&gt;() {
+  &lt;span class=&quot;hljs-keyword&quot;&gt;let&lt;/span&gt; &lt;span class=&quot;hljs-variable&quot;&gt;_task1&lt;/span&gt; = task::&lt;span class=&quot;hljs-title function_ invoke__&quot;&gt;spawn&lt;/span&gt;(&lt;span class=&quot;hljs-title function_ invoke__&quot;&gt;task&lt;/span&gt;(&lt;span class=&quot;hljs-number&quot;&gt;1&lt;/span&gt;));
+  &lt;span class=&quot;hljs-keyword&quot;&gt;let&lt;/span&gt; &lt;span class=&quot;hljs-variable&quot;&gt;_task2&lt;/span&gt; = task::&lt;span class=&quot;hljs-title function_ invoke__&quot;&gt;spawn&lt;/span&gt;(&lt;span class=&quot;hljs-title function_ invoke__&quot;&gt;task&lt;/span&gt;(&lt;span class=&quot;hljs-number&quot;&gt;2&lt;/span&gt;));
+  &lt;span class=&quot;hljs-keyword&quot;&gt;let&lt;/span&gt; &lt;span class=&quot;hljs-variable&quot;&gt;_task3&lt;/span&gt; = task::&lt;span class=&quot;hljs-title function_ invoke__&quot;&gt;spawn&lt;/span&gt;(&lt;span class=&quot;hljs-title function_ invoke__&quot;&gt;task&lt;/span&gt;(&lt;span class=&quot;hljs-number&quot;&gt;3&lt;/span&gt;));
+
+  &lt;span class=&quot;hljs-built_in&quot;&gt;println!&lt;/span&gt;(&lt;span class=&quot;hljs-string&quot;&gt;&amp;quot;Hello from the main thread!&amp;quot;&lt;/span&gt;);
+
+  &lt;span class=&quot;hljs-comment&quot;&gt;/// Sleep for 1000 milliseconds/1 second&lt;/span&gt;
+  &lt;span class=&quot;hljs-title function_ invoke__&quot;&gt;sleep_ms&lt;/span&gt;(&lt;span class=&quot;hljs-number&quot;&gt;1000&lt;/span&gt;);
+}&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;So to conclude, CPUs don&amp;#39;t actually execute instructions themselves in parallel,
+except that CPUs can contain multiple cores, each executing one instruction at a
+time. CPUs simulate parallel execution by switching between processes extremely
+quickly according to the OS&amp;#39;s task scheduler. Programs themselves can spawn
+threads, which are their own units of &amp;quot;parallel&amp;quot; execution also running on the
+OS&amp;#39;s task scheduler. And programs can include their own task scheduler to split
+up work across OS threads so that there can be theoretically infinite worker
+threads while not spawning infinite OS threads.&lt;/p&gt;
+&lt;p&gt;This process of task switching and multiple threads is what powers most if not
+all modern server infrastructure and allows services we use every day. Ranging
+from DNS to your favorite search engine, to handle millions of users
+simultaneously, even though it may not always be truly simultaneous.&lt;/p&gt;
+</content:encoded>
+    </item>
+    <item>
       <title>Functional Fixation</title>
       <link>https://logan-010.github.io/blog/3/</link>
       <guid isPermaLink="true">https://logan-010.github.io/blog/3/</guid>
