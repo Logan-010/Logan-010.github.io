@@ -110,7 +110,7 @@ many functional programming concepts, Rust!</p>
 <p>In addition to the benefits that functional programming languages provide, the
 languages themselves generally have very expressive algebraic data types that let
 programmers represent complex data in cleanly structured types, often making invalid
-state unrepresentative.</p>
+state unrepresentable.</p>
 <p>Finally, notice any types in any of the code aside from C? Functional
 programming compilers are <em>really</em> good at infering types from how the functions
 themselves are used, making for a nice, often type-free, experience for the developer.</p>
