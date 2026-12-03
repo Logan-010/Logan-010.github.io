@@ -8,7 +8,7 @@
 	
 	<link rel="alternate" type="application/rss+xml" title="Logan's Blog" href="/rss.xml" >
 	<link rel="icon" href="/icon.png">
-  <script type="module" crossorigin src="/assets/index-B287DzI9.js"></script>
+  <script type="module" crossorigin src="/assets/index-H1fFOt8Y.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-Bb-5t6UK.css">
 <meta name="description" content="Explaining the theory behind how computers multitask">
 <meta name="robots" content="index, follow">
@@ -40,17 +40,16 @@ monstrosity of opened browser tabs we all seem to have. Because of this, instead
 of just doing one thing start to finish extremely fast before moving on to the
 next, every operating system (OS) has a concept called task switching. Each OS
 handles this differently, yet they all fall into the same concept. There are
-many processes, each held by a process that wants to perform different
-instructions than the others. The CPU executes instructions from one thread,
-then pauses and executes from the next. This process is so fast that we humans
-cannot even recognize it, therefore we see it as &quot;running at the same time&quot; even
-though it really isn&#39;t.</p>
+many processes, each process wants to perform different instructions than the
+others. The CPU executes instructions from one process, then switches and executes
+from the next. This process is so fast that we humans cannot even recognize it,
+therefore we see it as &quot;running at the same time&quot; even though it really isn&#39;t.</p>
 <p>This concept is how computers can support thousands of processes running &quot;at the
 same time&quot; even though the CPU itself can only execute one instruction at a
 time!</p>
 <img loading="lazy" src="/blog/kinda-parallelism/btop.jpg" alt="Btop output" ><p><sub>Roughly 397 processes running on my computer</sub></p>
-<p>Task switching is whats known as a &quot;Concurrency pattern&quot;. Concurrency is the
-pattern of which computers make progress on various tasks on overlapping periods
+<p>Task switching is whats known as a &quot;concurrency pattern&quot;. Concurrency is the
+pattern of which computers make progress on various tasks through overlapping periods
 of time, and this pattern, in combination with task switching is how computers
 run their thousands of processes at a time.</p>
 <p>Now, here&#39;s another concept: threads.</p>
@@ -59,9 +58,12 @@ many browser tabs for how can computers run many processes at a time, but this
 actually isn&#39;t a good example. A better one would be having a game open in one
 window and some sort of streaming program in another. What this is a good
 example of is threads. See, the browser (well, the process in general, not just
-limited to browsers) has its own set process that can execute instructions one
+limited to browsers) is its own set process that can execute instructions one
 at a time. But programs like web browsers can have multiple tabs open at the
 same time, how does this happen?</p>
+<p>Threads! These are units of execution handled by the OS&#39;s task scheduler
+similarly to how processes themselves are. However, a thread is not an entire
+process, and is just instead handled by the scheduler.</p>
 <pre><code class="hljs"><span class="hljs-title">task</span> n = forkOS $ putStr $ <span class="hljs-string">&quot;Hello from thread #&quot;</span> ++ show n ++ <span class="hljs-string">&quot;!&quot;</span>
 
 <span class="hljs-title">main</span> = <span class="hljs-keyword">do</span>
@@ -78,11 +80,10 @@ same time, how does this happen?</p>
 along with greeting. Despite the main function being sequential, there is no
 actual guarantee that the tasks will print their number and greeting in order.
 It can be different each time simply due to the way the OS handles threads.
-They&#39;re not deterministic (random!).</p>
+They&#39;re not deterministic (random).</p>
 <p>A program can talk to the OS and request a thread, which is like another process
-handled by the OS itself, except it&#39;s not another whole process, just another
-unit of execution the OS handles by its task switching. However, here in lies
-another issue. A program cannot have infinite threads.</p>
+handled by the OS itself, except it&#39;s not another whole process. However, here
+in lies another issue. A program cannot have infinite threads.</p>
 <p>Now, not only OS&#39;s have the concept of task switching, but the processes
 themselves too. Depending on how the program is written, it&#39;ll look a little
 different, but some sort of runtime written into the process running itself will

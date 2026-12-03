@@ -33,11 +33,10 @@ monstrosity of opened browser tabs we all seem to have. Because of this, instead
 of just doing one thing start to finish extremely fast before moving on to the
 next, every operating system (OS) has a concept called task switching. Each OS
 handles this differently, yet they all fall into the same concept. There are
-many processes, each held by a process that wants to perform different
-instructions than the others. The CPU executes instructions from one thread,
-then pauses and executes from the next. This process is so fast that we humans
-cannot even recognize it, therefore we see it as "running at the same time" even
-though it really isn't.
+many processes, each process wants to perform different instructions than the
+others. The CPU executes instructions from one process, then switches and executes
+from the next. This process is so fast that we humans cannot even recognize it,
+therefore we see it as "running at the same time" even though it really isn't.
 
 This concept is how computers can support thousands of processes running "at the
 same time" even though the CPU itself can only execute one instruction at a
@@ -47,8 +46,8 @@ time!
 
 <sub>Roughly 397 processes running on my computer</sub>
 
-Task switching is whats known as a "Concurrency pattern". Concurrency is the
-pattern of which computers make progress on various tasks on overlapping periods
+Task switching is whats known as a "concurrency pattern". Concurrency is the
+pattern of which computers make progress on various tasks through overlapping periods
 of time, and this pattern, in combination with task switching is how computers
 run their thousands of processes at a time.
 
@@ -59,9 +58,13 @@ many browser tabs for how can computers run many processes at a time, but this
 actually isn't a good example. A better one would be having a game open in one
 window and some sort of streaming program in another. What this is a good
 example of is threads. See, the browser (well, the process in general, not just
-limited to browsers) has its own set process that can execute instructions one
+limited to browsers) is its own set process that can execute instructions one
 at a time. But programs like web browsers can have multiple tabs open at the
 same time, how does this happen?
+
+Threads! These are units of execution handled by the OS's task scheduler
+similarly to how processes themselves are. However, a thread is not an entire
+process, and is just instead handled by the scheduler.
 
 ```hs
 task n = forkOS $ putStr $ "Hello from thread #" ++ show n ++ "!"
@@ -83,12 +86,11 @@ This little program is simple, spawn 3 OS threads and have them print a number
 along with greeting. Despite the main function being sequential, there is no
 actual guarantee that the tasks will print their number and greeting in order.
 It can be different each time simply due to the way the OS handles threads.
-They're not deterministic (random!).
+They're not deterministic (random).
 
 A program can talk to the OS and request a thread, which is like another process
-handled by the OS itself, except it's not another whole process, just another
-unit of execution the OS handles by its task switching. However, here in lies
-another issue. A program cannot have infinite threads.
+handled by the OS itself, except it's not another whole process. However, here
+in lies another issue. A program cannot have infinite threads.
 
 Now, not only OS's have the concept of task switching, but the processes
 themselves too. Depending on how the program is written, it'll look a little
