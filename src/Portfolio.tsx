@@ -42,7 +42,7 @@ export default function Portfolio() {
         </h1>
 
         <p class="body-copy mt-5 max-w-2xl">
-          {"Listed here are some projects I am (more) proud of. The rest can be found on my github."}
+          {"Listed here are some projects I am (more) proud of. All are linked and can be found on my GitHub page."}
         </p>
 
         <div class="mt-10 sm:mt-12">

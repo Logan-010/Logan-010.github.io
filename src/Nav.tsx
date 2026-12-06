@@ -12,7 +12,7 @@ export default function Nav() {
                     href="/"
                     rel="ugc"
                 >
-                    {" Home \u{1F3E0} "}
+                    {"Home"}
                 </a>
                 <a
                     class="nav-link"
@@ -20,7 +20,7 @@ export default function Nav() {
                     href="/portfolio"
                     rel="ugc"
                 >
-                    {" Portfolio \u{1F4BB} "}
+                    {"Portfolio"}
                 </a>
                 <a
                     class="nav-link"
@@ -28,7 +28,7 @@ export default function Nav() {
                     href="/about"
                     rel="ugc"
                 >
-                    {" About \u{2728} "}
+                    {"About"}
                 </a>
                 <a
                     class="nav-link"
@@ -36,14 +36,14 @@ export default function Nav() {
                     href="/contact"
                     rel="ugc"
                 >
-                    {" Contact \u{1F4D6} "}
+                    {"Contact"}
                 </a>
                 <a
                     class="nav-link"
                     aria-current={path === '/blog' || path.startsWith('/blob/') ? 'page' : undefined}
                     href="/blog"
                 >
-                    {" Blog \u{1F4DD} "}
+                    {"Blog"}
                 </a>
             </nav>
         </header>

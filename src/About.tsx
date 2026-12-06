@@ -21,7 +21,7 @@ export default function About() {
             </div>
 
             <p class="body-copy">
-              {`I'm currently a ${age} year old student with a passion for computers. I love details. I always have and always will. Specifically, I love the small and intricate details that have a larger impact than they seem. Coding lets me express my love for details by changing little piece by little piece. I'm well versed in a variety of programming languages (Rust, Zig, Go, Js, Html, C, etc) and frameworks (axum, tokio, tauri, preact, libp2p, etc). Additionally, I'm a huge extrovert and love working with people.`}
+              {`I'm currently a ${age} year old student with a passion for computers. I love details. I always have and always will. Specifically, I love the small and intricate details. Coding (and more generally, computers), let me express my love for details by editing the little details at the finest level. I'm well versed in a variety of programming languages (Rust, Zig, Go, TypeScrypt, Haskell, C, etc) and frameworks (Axum, Tokio, Tauri, Preact, Libp2p, etc). Additionally, I'm a huge extrovert and love working with people.`}
             </p>
 
             <a
@@ -67,7 +67,7 @@ export default function About() {
                   Sales Associate - Zumiez
                 </h3>
                 <p class="text-sm font-medium text-muted">
-                  2025 — Present
+                  2025 — 2026
                 </p>
                 <p>
                   Competitive sales role intended to effectively market to customers and promote teamwork among coworkers.

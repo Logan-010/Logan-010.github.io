@@ -26,7 +26,7 @@ export default function Home() {
                                 {"Backend, Frontend, Microcontroller, & More"}
                             </h3>
                             <p class="body-copy mx-auto max-w-xl lg:mx-0">
-                                {"I'm Logan, a graduate from LHS and freshman at Mizzou who greatly enjoys computers and programming, along with playing bass, guitar, skateboarding, music (bit of a metalhead), and cooking."}
+                                {"I'm Logan, a graduate from LHS and student at Mizzou who greatly enjoys computers and programming, along with playing bass, guitar, skateboarding, music (bit of a metalhead), and cooking."}
                             </p>
 
                             <div class="flex flex-col justify-center gap-3 pt-3 sm:flex-row lg:justify-start">
