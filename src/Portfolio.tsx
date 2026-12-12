@@ -66,6 +66,12 @@ export default function Portfolio() {
               link="https://github.com/Logan-010/rpws"
             />
             <Project
+              name="Airdroppe"
+              image="/projects/airdroppe.jpg"
+              description="Share your files from anywhere, even in your browser."
+              link="https://github.com/Logan-010/airdroppe"
+            />
+            <Project
               name="heft"
               image="/projects/heft.jpg"
               description="A pure app for managing your personal financial assets."
