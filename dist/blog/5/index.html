@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head><title>The Jolliest Color | Logan Briesemeister</title>
+	<meta charset="UTF-8" >
+	<meta name="viewport" content="width=device-width, initial-scale=1" >
+	<meta property="og:image" content="https://Logan-010.github.io/icon.png" >
+	
+	<link rel="alternate" type="application/rss+xml" title="Logan's Blog" href="/rss.xml" >
+	<link rel="icon" href="/icon.png">
+  <script type="module" crossorigin src="/assets/index-CMNn2XXq.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-CZIlaQ_f.css">
+<meta name="description" content="Generating the color with the most holiday spirit.">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="The Jolliest Color | Logan Briesemeister">
+<meta property="og:description" content="Generating the color with the most holiday spirit.">
+<meta property="og:type" content="article">
+<link rel="canonical" href="https://Logan-010.github.io/blog/5">
+<meta property="og:url" content="https://Logan-010.github.io/blog/5"></head>
+
+<body>
+	<div id="app"><header class="sticky top-0 z-20 border-b border-line bg-canvas/95 backdrop-blur-md"><nav aria-label="Main navigation" class="page-shell flex flex-wrap items-center justify-center gap-1 py-3 sm:justify-end sm:gap-2"><a class="nav-link" href="/" rel="ugc">Home</a><a class="nav-link" href="/portfolio" rel="ugc">Portfolio</a><a class="nav-link" href="/about" rel="ugc">About</a><a class="nav-link" href="/contact" rel="ugc">Contact</a><a class="nav-link" href="/blog">Blog</a></nav></header><main class="flex flex-1 flex-col"><div class="page-shell page-section max-w-4xl"><link rel="stylesheet" href="/assets/github-dark-C8LL_u4z.css"><a class="inline-block text-sm font-medium text-muted underline underline-offset-4 hover:text-ink" href="/blog"><span aria-hidden="true">← </span>Back to blog</a><article class="mt-8 sm:mt-10"><header class="mb-8 sm:mb-10"><h1 class="page-title">The Jolliest Color</h1><time class="mt-3 block text-sm text-muted" datetime="2026-12-21">December 21, 2026</time><p class="body-copy mt-5">Generating the color with the most holiday spirit.</p></header><div class="blog-content body-copy"><p><sub>This post is a joke. Do not take it seriously.</sub></p>
+<p>So, its finally the holiday season. Weather you celebrate Christmas, Hanukkah,
+Kwanzaa, or any other December-ish celebration, it&#39;s time to get jolly.</p>
+<p>But, how can we even get jolly if we don&#39;t know what to color everything?</p>
+<p>Well, I&#39;ve got a solution for you,
+<a href="https://github.com/Logan-010/JollyGen">JollyGen</a>! Just pass in your favorite
+dataset for holiday spirit and let JollyGen determine the perfect, jolliest,
+most amazing color for your holiday! And the best part, JollyGen is faith
+agnostic! As long as there&#39;s an image dataset for whatever celebration you want,
+JollyGen can pick out the best color for you regardless.</p>
+<p>Let&#39;s dive in to some of the code. And yes, I&#39;m using Haskell. Why? Because I
+decided to.</p>
+<p>JollyGen uses the Bayesian average to determine the perfect jolliest color, and
+this is like an average with a preexisting bias and constant. I&#39;m using this as
+opposed to a regular average as a regular average would most likely just make a
+gray or brown color.</p>
+<pre><code class="hljs"><span class="hljs-title">bayesianAverage</span> :: <span class="hljs-type">Word8</span> -&gt; <span class="hljs-type">Double</span> -&gt; <span class="hljs-type">Word64</span> -&gt; <span class="hljs-type">Word64</span> -&gt; <span class="hljs-type">Double</span>
+<span class="hljs-title">bayesianAverage</span> expected constant dataPointSum numDataPoints =
+  (fromIntegral expected * constant + fromIntegral dataPointSum)
+    / (constant + fromIntegral numDataPoints)</code></pre>
+<p>For the example, I focused on Christmas since its generally a pretty large
+holiday with a lot of images, which means a lot of color to work with. What
+color do we generally associate with Christmas? Red (or green, or dark green, or
+dark red, take your pick)! So for the <em>bias</em> I&#39;m using the RGB color code (255,
+70, 10).</p>
+<pre><code class="hljs"><span class="hljs-title">expectedColor</span> :: (<span class="hljs-type">Word8</span>, <span class="hljs-type">Word8</span>, <span class="hljs-type">Word8</span>)
+<span class="hljs-title">expectedColor</span> = (<span class="hljs-number">255</span>, <span class="hljs-number">70</span>, <span class="hljs-number">10</span>)</code></pre>
+<p>Now, the Bayesian average also needs a constant value. But, this cannot be an
+arbitrary number as I&#39;m passing in the sums of an images red green and blue
+channels respectively. The constant must be based on how many pixels in total
+are being used from ALL images. This can be generated with a simple function,
+along with determining how much the result is <em>pulled</em> to the expected color (I
+use %20).</p>
+<pre><code class="hljs"><span class="hljs-title">expectedInfluence</span> :: <span class="hljs-type">Double</span>
+<span class="hljs-title">expectedInfluence</span> = <span class="hljs-number">0.2</span>
+
+<span class="hljs-title">calculateConstant</span> :: <span class="hljs-type">Word64</span> -&gt; <span class="hljs-type">Double</span> -&gt; <span class="hljs-type">Double</span>
+<span class="hljs-title">calculateConstant</span> numPixels influence =
+  fromIntegral numPixels * influence / (<span class="hljs-number">1</span> - influence)</code></pre>
+<p>Great, now that there&#39;s some helper functions for our calculations, it&#39;s time to
+work with the actual image pixel data.</p>
+<p>There&#39;s a lot of ways to do this, however, what I&#39;ve found to be the simplest
+and most efficient, is to spawn a worker task for every image, calculate the
+total pixels, then count the red green and blue channels. This worker then
+returns these values, and combines it with the global total of values in an
+atomic update. Then, after all workers finish, the global total is read and used
+to calculate that amazing jolly color.</p>
+<p>For the calculated totals, I create a simple data structure of 4 unsigned (there
+is no negative numbers in colors or pixel count) 64 bit integers.</p>
+<pre><code class="hljs"><span class="hljs-class"><span class="hljs-keyword">data</span> <span class="hljs-type">ColorSum</span></span>
+  = <span class="hljs-type">ColorSum</span>
+      !<span class="hljs-type">Word64</span>
+      !<span class="hljs-type">Word64</span>
+      !<span class="hljs-type">Word64</span>
+      !<span class="hljs-type">Word64</span>
+  <span class="hljs-keyword">deriving</span> (<span class="hljs-type">Show</span>)</code></pre>
+<p>It&#39;s trivial to implement <code>Monoid</code> and <code>Semigroup</code> instances, making it even easier
+to calculate the global total.</p>
+<pre><code class="hljs"><span class="hljs-class"><span class="hljs-keyword">instance</span> <span class="hljs-type">Semigroup</span> <span class="hljs-type">ColorSum</span> <span class="hljs-keyword">where</span></span>
+  <span class="hljs-type">ColorSum</span> n r g b &lt;&gt; <span class="hljs-type">ColorSum</span> n&#x27; r&#x27; g&#x27; b&#x27; =
+    <span class="hljs-type">ColorSum</span> (n + n&#x27;) (r + r&#x27;) (g + g&#x27;) (b + b&#x27;)
+<span class="hljs-class">
+<span class="hljs-keyword">instance</span> <span class="hljs-type">Monoid</span> <span class="hljs-type">ColorSum</span> <span class="hljs-keyword">where</span></span>
+  mempty = <span class="hljs-type">ColorSum</span> <span class="hljs-number">0</span> <span class="hljs-number">0</span> <span class="hljs-number">0</span> <span class="hljs-number">0</span></code></pre>
+<p><sub><code>Semigroup</code> declares that there&#39;s one <em>combine</em> operation between two
+values of <code>ColorSum</code>, whereas <code>Monoid</code> declares what an empty value of
+<code>ColorSum</code> is (all zeros).</sub></p>
+<p>That&#39;s pretty much it on the calculation side, now JollyGen just needs to read
+and decode all the images in their own worker tasks, count all the needed
+values, and modify the global sum. Then run the final calculation, and done! The
+jolliest color.</p>
+<pre><code class="hljs"><span class="hljs-comment">-- List the contents of the directory p and capture the result value l.</span>
+<span class="hljs-title">listDirectory</span> p &gt;&gt;= \l -&gt; <span class="hljs-keyword">do</span>
+  colorSum &lt;- newMVar mempty
+  remaining &lt;- newMVar (length l)
+  done &lt;- newEmptyMVar
+
+<span class="hljs-comment">-- For ever entry (image file) in the directory, spawn a worker thread.</span>
+<span class="hljs-title">forM_</span> l $ \v -&gt; <span class="hljs-keyword">do</span>
+  <span class="hljs-comment">-- Spawn a worker thread and run the callback after finishing.</span>
+  forkFinally
+    <span class="hljs-comment">-- What each worker thread runs.</span>
+    ( <span class="hljs-keyword">do</span>
+        <span class="hljs-comment">-- Decode the image (join path p with image name v).</span>
+        image &lt;-
+          readImage (p &lt;/&gt; v) &gt;&gt;= \<span class="hljs-keyword">case</span>
+            <span class="hljs-type">Left</span> e -&gt; fail e
+            <span class="hljs-type">Right</span> i -&gt; pure i
+        <span class="hljs-comment">-- Process the image (count the pixels and color channels).</span>
+        cs &lt;- evaluate $ process (convertRGB8 image)
+        <span class="hljs-comment">-- Update the global sum by combining it with the current image sum.</span>
+        modifyMVar_ colorSum (\is -&gt; pure (is &lt;&gt; cs))
+    )
+    $ \_ -&gt;
+      <span class="hljs-comment">-- Track the operations remaining. If none remain, write a value to done.</span>
+      modifyMVar_ remaining $ \n -&gt; <span class="hljs-keyword">do</span>
+        when (n == <span class="hljs-number">1</span>) $ putMVar done ()
+        pure (n - <span class="hljs-number">1</span>)</code></pre>
+<p>Then, the final step, run the calculation and determine the perfect jolliest color.</p>
+<pre><code class="hljs"><span class="hljs-comment">-- Read the global sum</span>
+<span class="hljs-type">ColorSum</span> px sr sg sb &lt;- readMVar colorSum
+<span class="hljs-comment">-- Calculate the constant based on the total number of pixels and influence.</span>
+<span class="hljs-title">let</span> cconst = calculateConstant px expectedInfluence
+    (er, eg, eb) = expectedColor
+    <span class="hljs-comment">-- Calculate the bayesian average of the red green and blue channels.</span>
+    (ar, ag, ab) =
+      (bayesianAverage er cconst sr px,
+      bayesianAverage eg cconst sg px,
+      bayesianAverage eb cconst sb px)
+
+<span class="hljs-comment">-- Print the result as hex.</span>
+<span class="hljs-title">putStrLn</span> $ rgbToHex (round ar) (round ag) (round ab)</code></pre>
+<p><sub>Full code is omitted. View the entire source on the <a href="https://github.com/Logan-010/JollyGen">GitHub page</a>.</sub></p>
+<p>Great! Now, what actually is the jolliest color?</p>
+<p>Well, for the
+<a href="https://huggingface.co/datasets/mlnomad/imnet1k_Christmas_stocking">Christmas image dataset</a>
+I found, using the bias color value and influence, the jolliest color is…</p>
+<p><code>#9F6552</code>.</p>
+<img alt="The most jolly color of them all." src="/blog/the-jolliest-color/jolliest-color.jpg" loading="lazy" ><p>Just seeing this fills me with an insurmountable amount of holiday spirit.</p>
+<p>Anyway, that&#39;s all for this blog post. Enjoy the good food, hopefully pleasant
+snow, and love your families. Happy Holidays!</p>
+</div></article></div></main><script type="isodata"></script></div>
+</body>
+
+</html>
