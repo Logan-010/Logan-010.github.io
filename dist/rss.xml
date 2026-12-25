@@ -17,7 +17,7 @@
 Kwanzaa, or any other December-ish celebration, it&amp;#39;s time to get jolly.&lt;/p&gt;
 &lt;p&gt;But, how can we even get jolly if we don&amp;#39;t know what to color everything?&lt;/p&gt;
 &lt;p&gt;Well, I&amp;#39;ve got a solution for you,
-&lt;a href=&quot;https://github.com/Logan-010/JollyGen&quot;&gt;JollyGen&lt;/a&gt;! Just pass in your favorite
+&lt;a href=&quot;https://github.com/Logan-010/JollyGen&quot; target=&quot;_blank&quot;&gt;JollyGen&lt;/a&gt;! Just pass in your favorite
 dataset for holiday spirit and let JollyGen determine the perfect, jolliest,
 most amazing color for your holiday! And the best part, JollyGen is faith
 agnostic! As long as there&amp;#39;s an image dataset for whatever celebration you want,
@@ -124,10 +124,10 @@ jolliest color.&lt;/p&gt;
 
 &lt;span class=&quot;hljs-comment&quot;&gt;-- Print the result as hex.&lt;/span&gt;
 &lt;span class=&quot;hljs-title&quot;&gt;putStrLn&lt;/span&gt; $ rgbToHex (round ar) (round ag) (round ab)&lt;/code&gt;&lt;/pre&gt;
-&lt;p&gt;&lt;sub&gt;Full code is omitted. View the entire source on the &lt;a href=&quot;https://github.com/Logan-010/JollyGen&quot;&gt;GitHub page&lt;/a&gt;.&lt;/sub&gt;&lt;/p&gt;
+&lt;p&gt;&lt;sub&gt;Full code is omitted. View the entire source on the &lt;a href=&quot;https://github.com/Logan-010/JollyGen&quot; target=&quot;_blank&quot;&gt;GitHub page&lt;/a&gt;.&lt;/sub&gt;&lt;/p&gt;
 &lt;p&gt;Great! Now, what actually is the jolliest color?&lt;/p&gt;
 &lt;p&gt;Well, for the
-&lt;a href=&quot;https://huggingface.co/datasets/mlnomad/imnet1k_Christmas_stocking&quot;&gt;Christmas image dataset&lt;/a&gt;
+&lt;a href=&quot;https://huggingface.co/datasets/mlnomad/imnet1k_Christmas_stocking&quot; target=&quot;_blank&quot;&gt;Christmas image dataset&lt;/a&gt;
 I found, using the bias color value and influence, the jolliest color is…&lt;/p&gt;
 &lt;p&gt;&lt;code&gt;#9F6552&lt;/code&gt;.&lt;/p&gt;
 &lt;img alt=&quot;The most jolly color of them all.&quot; src=&quot;https://logan-010.github.io/blog/the-jolliest-color/jolliest-color.jpg&quot; loading=&quot;lazy&quot; /&gt;&lt;p&gt;Just seeing this fills me with an insurmountable amount of holiday spirit.&lt;/p&gt;
@@ -524,7 +524,7 @@ anyway. But for many who don&amp;#39;t, they&amp;#39;re unable to use Iroh excep
 opposed to LibP2P which has complete cross-language compatibility.&lt;/p&gt;
 &lt;p&gt;I certainly don&amp;#39;t want to make Iroh sound unmaintained or unusable. It&amp;#39;s an
 extremely useful framework that I&amp;#39;ve built applications in, such as
-&lt;a href=&quot;https://github.com/Logan-010/capsul&quot;&gt;capsul&lt;/a&gt;, a reliable P2P file
+&lt;a href=&quot;https://github.com/Logan-010/capsul&quot; target=&quot;_blank&quot;&gt;capsul&lt;/a&gt;, a reliable P2P file
 storage system.&lt;/p&gt;
 &lt;p&gt;To conclude, there&amp;#39;s a LOT of P2P technologies found in the wild, much of it is
 easier and more accessible than ever to both developers and users. Long gone are

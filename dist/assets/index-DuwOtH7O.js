@@ -365,7 +365,7 @@ anyway. But for many who don&#39;t, they&#39;re unable to use Iroh except throug
 opposed to LibP2P which has complete cross-language compatibility.</p>
 <p>I certainly don&#39;t want to make Iroh sound unmaintained or unusable. It&#39;s an
 extremely useful framework that I&#39;ve built applications in, such as
-<a href="https://github.com/Logan-010/capsul">capsul</a>, a reliable P2P file
+<a href="https://github.com/Logan-010/capsul" target="_blank">capsul</a>, a reliable P2P file
 storage system.</p>
 <p>To conclude, there&#39;s a LOT of P2P technologies found in the wild, much of it is
 easier and more accessible than ever to both developers and users. Long gone are
@@ -378,7 +378,7 @@ but I believe we&#39;re in the golden age of P2P.</p>
 Kwanzaa, or any other December-ish celebration, it&#39;s time to get jolly.</p>
 <p>But, how can we even get jolly if we don&#39;t know what to color everything?</p>
 <p>Well, I&#39;ve got a solution for you,
-<a href="https://github.com/Logan-010/JollyGen">JollyGen</a>! Just pass in your favorite
+<a href="https://github.com/Logan-010/JollyGen" target="_blank">JollyGen</a>! Just pass in your favorite
 dataset for holiday spirit and let JollyGen determine the perfect, jolliest,
 most amazing color for your holiday! And the best part, JollyGen is faith
 agnostic! As long as there&#39;s an image dataset for whatever celebration you want,
@@ -485,10 +485,10 @@ jolliest color.</p>
 
 <span class="hljs-comment">-- Print the result as hex.</span>
 <span class="hljs-title">putStrLn</span> $ rgbToHex (round ar) (round ag) (round ab)</code></pre>
-<p><sub>Full code is omitted. View the entire source on the <a href="https://github.com/Logan-010/JollyGen">GitHub page</a>.</sub></p>
+<p><sub>Full code is omitted. View the entire source on the <a href="https://github.com/Logan-010/JollyGen" target="_blank">GitHub page</a>.</sub></p>
 <p>Great! Now, what actually is the jolliest color?</p>
 <p>Well, for the
-<a href="https://huggingface.co/datasets/mlnomad/imnet1k_Christmas_stocking">Christmas image dataset</a>
+<a href="https://huggingface.co/datasets/mlnomad/imnet1k_Christmas_stocking" target="_blank">Christmas image dataset</a>
 I found, using the bias color value and influence, the jolliest color is…</p>
 <p><code>#9F6552</code>.</p>
 <img alt="The most jolly color of them all." src="/blog/the-jolliest-color/jolliest-color.jpg" loading="lazy" /><p>Just seeing this fills me with an insurmountable amount of holiday spirit.</p>

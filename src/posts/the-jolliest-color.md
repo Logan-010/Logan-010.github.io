@@ -13,7 +13,7 @@ Kwanzaa, or any other December-ish celebration, it's time to get jolly.
 But, how can we even get jolly if we don't know what to color everything?
 
 Well, I've got a solution for you,
-[JollyGen](https://github.com/Logan-010/JollyGen)! Just pass in your favorite
+<a href="https://github.com/Logan-010/JollyGen" target="_blank">JollyGen</a>! Just pass in your favorite
 dataset for holiday spirit and let JollyGen determine the perfect, jolliest,
 most amazing color for your holiday! And the best part, JollyGen is faith
 agnostic! As long as there's an image dataset for whatever celebration you want,
@@ -153,12 +153,12 @@ let cconst = calculateConstant px expectedInfluence
 putStrLn $ rgbToHex (round ar) (round ag) (round ab)
 ```
 
-<sub>Full code is omitted. View the entire source on the [GitHub page](https://github.com/Logan-010/JollyGen).</sub>
+<sub>Full code is omitted. View the entire source on the <a href="https://github.com/Logan-010/JollyGen" target="_blank">GitHub page</a>.</sub>
 
 Great! Now, what actually is the jolliest color?
 
 Well, for the
-[Christmas image dataset](https://huggingface.co/datasets/mlnomad/imnet1k_Christmas_stocking)
+<a href="https://huggingface.co/datasets/mlnomad/imnet1k_Christmas_stocking" target="_blank">Christmas image dataset</a>
 I found, using the bias color value and influence, the jolliest color is…
 
 `#9F6552`.

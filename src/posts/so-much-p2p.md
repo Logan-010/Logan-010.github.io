@@ -170,7 +170,7 @@ opposed to LibP2P which has complete cross-language compatibility.
 
 I certainly don't want to make Iroh sound unmaintained or unusable. It's an
 extremely useful framework that I've built applications in, such as
-<a href="https://github.com/Logan-010/capsul">capsul</a>, a reliable P2P file
+<a href="https://github.com/Logan-010/capsul" target="_blank">capsul</a>, a reliable P2P file
 storage system.
 
 To conclude, there's a LOT of P2P technologies found in the wild, much of it is
